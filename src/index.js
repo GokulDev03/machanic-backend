@@ -11,6 +11,8 @@ const adminBookingsRoutes = require('./routes/admin/bookings');
 const adminServicesRoutes = require('./routes/admin/services');
 const adminTechniciansRoutes = require('./routes/admin/technicians');
 const technicianRoutes = require('./routes/technician/bookings');
+const { pool } = require('./config/database');
+
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -38,5 +40,14 @@ app.use(errorHandler);
 app.listen(PORT, () => {
   console.log(`A S SERVICE API running on port ${PORT}`);
 });
+(async () => {
+  try {
+    await pool.query('SELECT NOW()');
+    console.log('✅ PostgreSQL Connected Successfully');
+  } catch (err) {
+    console.error('❌ Database Connection Failed');
+    console.error(err);
+  }
+})();
 
 module.exports = app;
